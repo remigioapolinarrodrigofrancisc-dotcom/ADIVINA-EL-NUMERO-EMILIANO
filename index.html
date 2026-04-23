@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Guessing Game</title>
+    <style>
+        /* Reset y Estilo Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0d0d0d;
+            color: #00ff41; /* Verde Matrix/Neón */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Contenedor Neón */
+        .game-card {
+            background: #1a1a1a;
+            border: 2px solid #00ff41;
+            box-shadow: 0 0 15px #00ff41, inset 0 0 5px #00ff41;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #00cc33;
+        }
+
+        /* Input Estilizado */
+        input[type="number"] {
+            background: transparent;
+            border: 1px solid #00ff41;
+            border-radius: 5px;
+            color: #00ff41;
+            font-size: 1.5rem;
+            padding: 10px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input[type="number"]::placeholder {
+            color: rgba(0, 255, 65, 0.3);
+        }
+
+        /* Botones Neón */
+        .btn {
+            background: transparent;
+            border: 2px solid #00ff41;
+            color: #00ff41;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background: #00ff41;
+            color: #0d0d0d;
+            box-shadow: 0 0 20px #00ff41;
+        }
+
+        .btn-reset {
+            border-color: #ff0055;
+            color: #ff0055;
+            display: none;
+        }
+
+        .btn-reset:hover {
+            background: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 20px #ff0055;
+        }
+
+        /* Mensajes de respuesta */
+        #feedback {
+            margin-top: 15px;
+            height: 40px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .win-text {
+            color: #fff;
+            text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
+            animation: blink 0.5s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0.7; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <h1>System Guess</h1>
+    <p>>_ Ingrese código numérico (1-100)</p>
+
+    <input type="number" id="inputGuess" placeholder="???" autocomplete="off">
+
+    <button class="btn" onclick="verify()">Ejecutar</button>
+    <button id="restart" class="btn btn-reset" onclick="reset()">Reiniciar Sistema</button>
+
+    <div id="feedback"></div>
+</div>
+
+<script>
+    let targetNumber;
+
+    function reset() {
+        targetNumber = Math.floor(Math.random() * 100) + 1;
+        document.getElementById('inputGuess').value = '';
+        document.getElementById('inputGuess').disabled = false;
+        document.getElementById('feedback').innerHTML = '';
+        document.getElementById('restart').style.display = 'none';
+        console.log("Secret: " + targetNumber);
+    }
+
+    function verify() {
+        const val = parseInt(document.getElementById('inputGuess').value);
+        const display = document.getElementById('feedback');
+
+        if (isNaN(val)) return;
+
+        if (val === targetNumber) {
+            display.innerHTML = '<span class="win-text">¡ADIVINASTE!</span>';
+            document.getElementById('inputGuess').disabled = true;
+            document.getElementById('restart').style.display = 'block';
+        } else if (val < targetNumber) {
+            display.innerText = "> EL NÚMERO ES MAYOR";
+        } else {
+            display.innerText = "> EL NÚMERO ES MENOR";
+        }
+        
+        if (val !== targetNumber) {
+            document.getElementById('inputGuess').value = '';
+            document.getElementById('inputGuess').focus();
+        }
+    }
+
+    // Enter key support
+    document.getElementById('inputGuess').addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') verify();
+    });
+
+    // Iniciar al cargar
+    reset();
+</script>
+
+</body>
+</html>
